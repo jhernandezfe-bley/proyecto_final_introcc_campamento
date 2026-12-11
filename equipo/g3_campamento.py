@@ -1,10 +1,35 @@
 # g3_campamento.py  ---  generacion 3 del equipo
 #
-# Por ahora es una copia exacta de la generacion 2. En la semana 3 le
-# agregan las reglas de su mundo, cada una escrita aqui como implicacion:
-#   Regla 1. Si ..., entonces ...
+# Regla 1. Si poner la carpa de la decision deja una fila o columna por
+# encima de su cupo o choca/toca otra carpa ya colocada, entonces esa
+# decision no lleva a ninguna solucion.
 
 
+# ----------------------------------------------------------------- las reglas
+# Cada regla recibe el estado y una decision que TODAVIA NO se ha tomado.
+# Devuelve True solo si puede asegurar que esa decision no lleva a ninguna
+# solucion. Si no esta segura, devuelve False: en la duda, no se poda.
+# La primera linea del docstring es la frase que sale en la pelicula.
+
+
+def regla_1(mundo, caso, estado, decision):
+    """Regla 1: si la decision choca, toca otra carpa o excede un cupo, podar."""
+    nuevo = mundo.aplicar(caso, estado, decision)
+    return mundo.viola(caso, nuevo) != ""
+
+
+REGLAS = [regla_1]          # las reglas que usa el agente; para apagar una, quitenla de esta lista
+
+
+def descartada(mundo, caso, estado, decision):
+    """El texto de la primera regla que descarta la decision, o "" si ninguna la descarta."""
+    for regla in REGLAS:
+        if regla(mundo, caso, estado, decision):
+            return regla.__doc__.strip().split("\n")[0]
+    return ""
+
+
+# ----------------------------------------------------------------- la busqueda (la de la generacion 2, con las reglas)
 def resolver(mundo, caso, bit):
     """Busca todas las soluciones del caso. Devuelve cuantas hallo."""
     return buscar(mundo, caso, mundo.inicio(caso), bit)
@@ -16,6 +41,10 @@ def buscar(mundo, caso, estado, bit):
         return 1
     total = 0
     for decision in mundo.opciones(caso, estado):
+        regla = descartada(mundo, caso, estado, decision)
+        if regla != "":                                    # una regla asegura que por ahi no hay solucion
+            bit.registrar("podar", estado, regla)
+            continue
         nuevo = mundo.aplicar(caso, estado, decision)
         falla = mundo.viola(caso, nuevo)
         if falla == "":
