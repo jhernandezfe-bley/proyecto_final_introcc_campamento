@@ -1,32 +1,29 @@
 Guion del narrador. Guarden cada audio en esta carpeta con el nombre indicado (.mp3).
 
 g1_e000.mp3
-    Hola, Pixie. No sabes nada de esta cueva, así que camina. Ya veremos qué pasa cuando se te apague el farol.
+    Vas a ciegas por el campamento: armas carpas sin revisar nada hasta tropezar.
 
-g1_e013.mp3
-    Primer pozo, Pixie. No lo viste venir. Y lo peor: tampoco lo vas a recordar.
+g1_e007.mp3
+    Ahí chocaron las carpas de Ana y Carmen, pero como no revisas a tiempo seguiste de largo.
 
 g2_e000.mp3
-    Segunda generación. Ahora preguntas después de cada paso, y si algo falla te devuelves por el hilo.
+    Segunda generación. Ahora revisas tras cada paso y retrocedes con el hilo cuando algo falla.
 
-g2_e006.mp3
-    Te caíste igual. Pero bien: seguiste el hilo, volviste a donde estabas y probaste otro camino.
+g2_e002.mp3
+    Te pasaste del cupo de la fila 2 en el segundo evento, así que esta vez frenaste al instante.
 
-g2_e014.mp3
-    Pixie... ¿otra vez? Tienes hilo, pero no tienes memoria.
+g2_e084.mp3
+    Encontraste la solución en el evento 84, tras dar 21 pasos y 55 tropiezos.
 
 g3_e000.mp3
-    Tercera generación. Ahora llevas una libreta: lo que aprendas de la cueva ya no se te olvida.
+    Tercera generación. Antes de cada decisión revisas choques, cupos y espacios libres para podar.
 
-g3_e006.mp3
-    Una caída. Anótala, Pixie: ese pozo no lo vuelves a pisar.
+g3_e002.mp3
+    Poda de primera regla: esa casilla ya choca o supera un cupo, así que ni la intentas.
 
-g3_e012.mp3
-    ¿Sientes la brisa? Solo te queda una casilla vecina sin revisar. El pozo tiene que estar ahí.
+g3_e013.mp3
+    Poda de segunda regla: ya no alcanzan casillas libres para el cupo, así que cortas esa rama antes de gastar pasos.
 
-g3_e014.mp3
-    Eso. No diste el paso, y lo supiste sin caer.
-
-g3_e026.mp3
-    Doce pasos, justo el aceite que tenías. Muy bien, Pixie. Ahora sigue buscando, por si hay otro camino.
+g3_e061.mp3
+    Llegaste a la solución en el evento 61 con cero tropiezos y menos pasos que antes.
 
