@@ -4,13 +4,20 @@ Integrantes:
 
 ## 1. El mundo
 
-Qué es un estado, qué es una decisión y qué reglas tiene el mundo.
+En el mundo de **campamento**, un **estado** representa la asignación parcial o completa de carpas en la cuadrícula junto con la información del recorrido/búsqueda en curso (qué árboles ya tienen carpa asignada, qué casillas están ocupadas y cómo van los conteos respecto al caso).
+
+Una **decisión** consiste en elegir una casilla candidata para ubicar la carpa correspondiente a un árbol/excursionista pendiente dentro del tablero.
+
+Las reglas del mundo exigen:
+- Cada carpa se asocia a su árbol correspondiente en una casilla válida del tablero.
+- Dos carpas no pueden ocupar la misma casilla ni tocarse entre sí (ni ortogonalmente ni en diagonal).
+- Al completar el tablero, el número de carpas en cada fila y en cada columna debe coincidir exactamente con su respectivo cupo (`cupo_filas` y `cupo_columnas`), sin excederlo.
 
 ## 2. El árbol a mano
 
 ![Árbol del nivel 1](arbol_nivel1.jpg)
 
-Nodos sin contar la raíz: . Pasos de la generación 2 en el nivel 1: .
+Nodos sin contar la raíz: 11. Pasos de la generación 2 en el nivel 1: 11 (con 28 tropiezos y 1 solución hallada).
 
 ## 3. Las reglas
 
@@ -60,4 +67,6 @@ Los números muestran que las tres generaciones encuentran exactamente la misma 
 
 ## 5. Lo que salió mal
 
-Un error real del equipo, cómo lo detectaron y cómo lo corrigieron.
+Al probar una regla de poda y al automatizar ediciones sobre scripts de Python, ocurrió que un reemplazo de texto falló (`AssertionError`) porque el texto buscado no coincidía carácter por carácter (por diferencias de formato o del carácter separador `·`), y en una primera versión de la segunda regla la poda no se activaba (`no se uso`) en los niveles probados porque no evaluaba el espacio restante frente a los cupos de filas y columnas.
+
+Lo detectamos leyendo el mensaje de error en la terminal y revisando la salida de `semana3/probar_regla.py campamento`. Para corregirlo, verificamos el contenido exacto de los archivos antes de editarlos, restauramos con `git restore` cuando hizo falta y refinamos la segunda regla para comprobar si las casillas libres válidas (sin árbol ni adyacencia bloqueada por otras carpas) alcanzan para cubrir el cupo faltante de cada fila y columna, validando con `probar_regla.py` y `tabla.py` que no se perdiera ninguna solución.
